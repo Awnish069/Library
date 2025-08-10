@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Library Oasis - Online Library Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header class="main-header-flex">
+        <nav>
+            <ul>
+                <li><a href="#" class="menu-link" data-modal="homeModal">Home</a></li>
+                <li><a href="#" class="menu-link" data-modal="infoModal">Information</a></li>
+                <li><a href="#" class="menu-link" data-modal="helpModal">Help</a></li>
+                <li><a href="#" class="menu-link" data-modal="librarianModal">Librarian</a></li>
+                <li><a href="#" class="menu-link" data-modal="adminModal">Admin Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Banner with logo/title blended on image -->
+        <div class="library-banner">
+            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1400&q=80"
+                alt="Library Oasis Banner" />
+            <div class="banner-hero-title">
+                <h1>Library Oasis</h1>
+                <span class="banner-hero-subtitle">Free Online Library Management System</span>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <input type="text" id="searchInput" placeholder="Enter keyword to search collection..." readonly />
+            <button id="searchBtn" aria-label="Open search">🔍</button>
+        </div>
+
+        <!-- Search Modal -->
+        <div id="searchModal" class="modal-bg">
+            <div class="search-pop-box">
+                <button id="closeSearch" class="close-btn" aria-label="Close">&times;</button>
+                <input type="text" placeholder="Enter keyword to search..." class="big-search-input" autofocus />
+                <div class="search-type-choices">
+                    <span>Search by:</span>
+                    <button class="st-choice selected">ALL</button>
+                    <button class="st-choice">Author</button>
+                    <button class="st-choice">Subject</button>
+                    <button class="st-choice">ISBN/ISSN</button>
+                    <button class="st-choice">Advanced Search</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories — 4 science-based only -->
+        <section class="topics-section">
+            <h2>Select the topic you are interested in</h2>
+            <div class="topics-grid">
+                <div class="topic-card"><span class="icon">💻</span><span class="topic-title">Computer Science</span>
+                </div>
+                <div class="topic-card"><span class="icon">🌌</span><span class="topic-title">Physical Science</span>
+                </div>
+                <div class="topic-card"><span class="icon">🧬</span><span class="topic-title">Life Science</span></div>
+                <div class="topic-card"><span class="icon">📈</span><span class="topic-title">Applied Science</span>
+                </div>
+                <div class="topic-card see-more-card" id="seeMore"><span class="icon">➕</span><span
+                        class="topic-title">See More...</span></div>
+            </div>
+        </section>
+
+        <!-- See More Modal with full science categories -->
+        <div id="categoryModal" class="modal-bg">
+            <div class="modal-large">
+                <button id="closeCategory" class="close-btn" aria-label="Close category modal">&times;</button>
+                <h2>Select the topic you are interested in</h2>
+                <div class="topics-grid-modal">
+                    <div class="topic-card-modal"><span class="icon">💻</span>Computer Science</div>
+                    <div class="topic-card-modal"><span class="icon">🌌</span>Physical Science</div>
+                    <div class="topic-card-modal"><span class="icon">🧬</span>Life Science</div>
+                    <div class="topic-card-modal"><span class="icon">📈</span>Applied Science</div>
+                    <div class="topic-card-modal"><span class="icon">⚗️</span>Chemical Science</div>
+                    <div class="topic-card-modal"><span class="icon">🔬</span>Pure Science</div>
+                    <div class="topic-card-modal"><span class="icon">🤖</span>Robotics & AI</div>
+                    <div class="topic-card-modal"><span class="icon">🌍</span>Environmental Science</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Books Section -->
+        <section class="books-collections">
+            <h2>Popular among our collections</h2>
+            <div class="books-grid" id="popularBooksGrid"></div>
+        </section>
+
+        <!-- New Collections Section -->
+        <section class="books-collections">
+            <h2>New collections + updated</h2>
+            <div class="books-grid" id="newBooksGrid"></div>
+        </section>
+
+        <!-- Book Detail Modal -->
+        <div id="bookModal" class="modal-bg">
+            <div class="modal modal-bookinfo">
+                <button id="closeBookModal" class="close-btn" aria-label="Close book details modal">&times;</button>
+                <div class="book-modal-content">
+                    <img id="modalBookImg" src="" alt="Book cover" class="book-modal-img" />
+                    <div class="book-modal-details">
+                        <h3 id="modalBookTitle"></h3>
+                        <div class="modal-book-meta" id="modalBookAuthor"></div>
+                        <div id="modalBookDesc"></div>
+                        <div class="modal-book-moreinfo">
+                            <span><b>Call Number:</b> <span id="modalBookCall"></span></span>
+                            <span><b>Publisher:</b> <span id="modalBookPublisher"></span></span>
+                            <span><b>Year:</b> <span id="modalBookYear"></span></span>
+                            <span><b>Pages:</b> <span id="modalBookPages"></span></span>
+                            <span><b>ISBN:</b> <span id="modalBookISBN"></span></span>
+                            <span><b>Availability:</b> <span id="modalBookAvail"></span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Navigation Modals -->
+    <div id="homeModal" class="modal-bg">
+        <div class="modal modal-menu">
+            <button class="close-btn" aria-label="Close home modal">&times;</button>
+            <h2>Welcome to Library Oasis</h2>
+            <p>This is your Home. Explore our catalog, latest arrivals, and featured collections!</p>
+        </div>
+    </div>
+    <div id="infoModal" class="modal-bg">
+        <div class="modal modal-menu">
+            <button class="close-btn" aria-label="Close information modal">&times;</button>
+            <h2>Library Information</h2>
+            <p>Address: Main Road, Ranchi, Jharkhand, India – 834001<br />🇮🇳<br />Opening hours: 9am–8pm
+                (Mon–Sat)<br />Contact: info@libraryoasis.in</p>
+        </div>
+    </div>
+    <div id="helpModal" class="modal-bg">
+        <div class="modal modal-menu">
+            <button class="close-btn" aria-label="Close help modal">&times;</button>
+            <h2>Need Help?</h2>
+            <p>For support with searching, borrowing, or account issues, contact our helpdesk or visit the FAQ section
+                inside your Member Area.</p>
+        </div>
+    </div>
+    <div id="librarianModal" class="modal-bg">
+        <div class="modal modal-menu">
+            <button class="close-btn" aria-label="Close librarian modal">&times;</button>
+            <h2>Librarian Login</h2>
+            <p>(Demo Feature)<br />Please enter your librarian credentials.</p>
+            <input type="text" placeholder="Username" style="margin-bottom: 7px; width: 90%;" /><br />
+            <input type="password" placeholder="Password" style="width: 90%;" />
+            <button style="margin-top: 12px; width: 94%;">Sign In</button>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="modal-bg">
+        <div class="modal modal-menu admin-login-box">
+            <button class="close-btn" aria-label="Close admin modal">&times;</button>
+            <div class="admin-login-header">
+                <span class="admin-avatar">🛡️</span>
+                <h2>Admin Login</h2>
+                <div class="admin-login-sub">Library Oasis | Secure Access</div>
+            </div>
+            <form class="admin-login-form" autocomplete="off">
+                <label>
+                    <span class="field-label">Admin ID</span>
+                    <input type="text" placeholder="Enter admin username" required />
+                </label>
+                <label>
+                    <span class="field-label">Password</span>
+                    <input type="password" placeholder="Enter password" required />
+                </label>
+                <button type="submit" class="admin-login-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer-oasis">
+        <span><span class="flag" aria-label="Indian flag" role="img">🇮🇳</span> Address: Library Oasis, Main Road,
+            Ranchi, Jharkhand, India – 834001</span>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
